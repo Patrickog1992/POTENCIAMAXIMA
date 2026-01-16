@@ -334,8 +334,7 @@ const stepsData: QuizStep[] = [
     id: 34,
     type: 'question',
     title: 'Você se critica durante o sexo?',
-    options: ['Sim', 'Não', 'Às vezes', 'Não tenho certeza'],
-    variableName: 'selfCriticism'
+    options: ['Sim', 'Não', 'Às vezes', 'Não tenho certeza', 'selfCriticism']
   },
   // 35. Partner Disappoint
   {
@@ -849,6 +848,48 @@ export default function App() {
                      <LoadingBar duration={6000} onComplete={() => handleNext()} />
                 </div>
                 <div className="text-xs text-gray-400">1.243.000+ homens já escolheram o Protocolo</div>
+            </div>
+        )
+    }
+
+    // 42. Ready with Graph (NEW)
+    if (currentStep.id === 42) {
+        const data = [
+            { name: 'Agora', value: 30 },
+            { name: 'Semana 1', value: 55 },
+            { name: 'Semana 2', value: 75 },
+            { name: 'Semana 3', value: 90 },
+            { name: 'Semana 4', value: 100 },
+        ];
+        return (
+            <div className="flex flex-col items-center">
+                <div className="bg-green-100 p-3 rounded-full mb-4">
+                    <CheckCircle2 className="w-10 h-10 text-green-600" />
+                </div>
+                <h2 className="text-2xl font-bold text-center mb-2">{currentStep.title}</h2>
+                <p className="text-center font-bold text-green-600 mb-6">{currentStep.subtitle}</p>
+
+                <div className="w-full h-64 mb-6">
+                     <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={data}>
+                            <defs>
+                                <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="5%" stopColor="#22c55e" stopOpacity={0.8}/>
+                                    <stop offset="95%" stopColor="#22c55e" stopOpacity={0}/>
+                                </linearGradient>
+                            </defs>
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                            <XAxis dataKey="name" tick={{fontSize: 10}} />
+                            <YAxis hide domain={[0, 110]} />
+                            <Tooltip />
+                            <Area type="monotone" dataKey="value" stroke="#16a34a" strokeWidth={4} fill="url(#colorGradient)" />
+                        </AreaChart>
+                    </ResponsiveContainer>
+                </div>
+                
+                <button onClick={() => handleNext()} className="bg-green-600 text-white w-full py-4 rounded-xl font-bold shadow-lg hover:bg-green-700 transition transform active:scale-95">
+                  VER MEU PLANO AGORA
+                </button>
             </div>
         )
     }
